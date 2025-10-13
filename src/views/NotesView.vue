@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue'
+import { ref, watch } from 'vue'
 import { useNotesStore } from '@/stores/notes'
 import NotesList from '@/components/NotesList.vue'
 import TiptapEditor from '@/components/TiptapEditor.vue'
@@ -63,8 +63,6 @@ function handleDeleteCurrentNote() {
 function handleInsertToken(tokenId: string) {
   editorRef.value?.insertToken(tokenId)
 }
-
-const hasNote = computed(() => notesStore.currentNote !== null)
 </script>
 
 <template>

@@ -4,20 +4,12 @@ import { useNotesStore } from '@/stores/notes'
 
 const notesStore = useNotesStore()
 
-const emit = defineEmits<{
-  insertToken: [tokenId: string]
-}>()
-
 const showAddForm = ref(false)
 const newTokenId = ref('')
 const newTokenLabel = ref('')
 const newTokenValue = ref('')
 const editingTokenId = ref<string | null>(null)
 const editingValue = ref('')
-
-function insertToken(tokenId: string) {
-  emit('insertToken', tokenId)
-}
 
 function handleAddToken() {
   const id = newTokenId.value.trim()

@@ -6,7 +6,7 @@ import { Highlight } from '@tiptap/extension-highlight'
 import { TextStyle } from '@tiptap/extension-text-style'
 import { Color } from '@tiptap/extension-color'
 import { TokenExtension } from './extensions/TokenExtension'
-import { watch, onBeforeUnmount, provide, onMounted, ref, computed } from 'vue'
+import { watch, onBeforeUnmount, provide, computed } from 'vue'
 import { useNotesStore } from '@/stores/notes'
 
 const props = defineProps<{
@@ -19,9 +19,7 @@ const emit = defineEmits<{
 }>()
 
 const notesStore = useNotesStore()
-const editorElement = ref<HTMLElement | null>(null)
 
-// Provide tokens to the TokenComponent as a computed ref for reactivity
 const tokensRef = computed(() => notesStore.tokens)
 provide('tokens', tokensRef)
 
@@ -94,7 +92,7 @@ watch(
   (value) => {
     const isSame = editor.value?.getHTML() === value
     if (!isSame && editor.value) {
-      editor.value.commands.setContent(value, false)
+      editor.value.commands.setContent(value, { emitUpdate: false })
     }
   },
 )

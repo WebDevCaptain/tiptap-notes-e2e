@@ -108,13 +108,18 @@ export const useNotesStore = defineStore('notes', () => {
     return newNote
   }
 
-  function updateNote(id: string, updates: Partial<Note>) {
+  function updateNote(id: string, updates: Partial<Omit<Note, 'id' | 'createdAt' | 'updatedAt'>>) {
     const index = notes.value.findIndex((note) => note.id === id)
     if (index !== -1) {
-      notes.value[index] = {
-        ...notes.value[index],
-        ...updates,
-        updatedAt: new Date(),
+      const existingNote = notes.value[index]
+      if (existingNote) {
+        notes.value[index] = {
+          id: existingNote.id,
+          title: updates.title ?? existingNote.title,
+          content: updates.content ?? existingNote.content,
+          createdAt: existingNote.createdAt,
+          updatedAt: new Date(),
+        }
       }
     }
   }
@@ -124,7 +129,7 @@ export const useNotesStore = defineStore('notes', () => {
     if (index !== -1) {
       notes.value.splice(index, 1)
       if (currentNoteId.value === id) {
-        currentNoteId.value = notes.value.length > 0 ? notes.value[0].id : null
+        currentNoteId.value = notes.value.length > 0 && notes.value[0] ? notes.value[0].id : null
       }
     }
   }

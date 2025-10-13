@@ -1,11 +1,10 @@
 import { Node, mergeAttributes } from '@tiptap/core'
 import { VueNodeViewRenderer } from '@tiptap/vue-3'
 import { Plugin, PluginKey } from '@tiptap/pm/state'
-import { Decoration, DecorationSet } from '@tiptap/pm/view'
 import TokenComponent from './TokenComponent.vue'
 
 export interface TokenOptions {
-  HTMLAttributes: Record<string, any>
+  HTMLAttributes: Record<string, unknown>
 }
 
 declare module '@tiptap/core' {
@@ -57,7 +56,7 @@ export const TokenExtension = Node.create<TokenOptions>({
   },
 
   addNodeView() {
-    return VueNodeViewRenderer(TokenComponent)
+    return VueNodeViewRenderer(TokenComponent as any)
   },
 
   addCommands() {
